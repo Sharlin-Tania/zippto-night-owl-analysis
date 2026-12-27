@@ -1,5 +1,13 @@
 # Zippto Night Owl submission
 
+## Live Dashboard
+
+**Explore the interactive Zippto Night Owl dashboard:**
+
+[Open Live Streamlit Dashboard](https://zippto-night-owl-analysis-wbcchovj5xmhkd9x3a3nkn.streamlit.app/)
+
+The dashboard provides interactive city, time-period, week and experiment filters, business performance metrics, hourly and weekly trends, city-level profitability analysis, and answers to all 12 challenge questions.
+
 ## Files
 - `report.pdf` — report with 12 answers, cleaning, unit economics, experiment, CFO memo and AI judgment.
 - `report.md` — editable report source.
