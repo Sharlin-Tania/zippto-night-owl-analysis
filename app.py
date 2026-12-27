@@ -132,9 +132,16 @@ hourly = (
 left, right = st.columns(2)
 with left:
     fig_orders = px.bar(
-        hourly, x="order_hour", y="orders", color="time_period",
-        barmode="group", markers=False,
-        labels={"order_hour": "Order hour (IST)", "orders": "Delivered orders", "time_period": "Period"},
+        hourly,
+        x="order_hour",
+        y="orders",
+        color="time_period",
+        barmode="group",
+        labels={
+            "order_hour": "Order hour (IST)",
+            "orders": "Delivered orders",
+            "time_period": "Period"
+        },
         title="Delivered orders by hour"
     )
     fig_orders.update_xaxes(dtick=1, title="Hour of day (00–23)")
