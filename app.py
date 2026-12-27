@@ -114,7 +114,123 @@ st.markdown(
     'Variable contribution excludes fixed store costs.</div>',
     unsafe_allow_html=True
 )
+# -------------------- CHALLENGE QUESTIONS --------------------
+st.divider()
 
+with st.expander("View answers to all 12 challenge questions", expanded=False):
+
+    st.header("Zippto Night Owl — Challenge Answers")
+
+    st.caption(
+        "These are the final answers for the complete analysis period "
+        "and are independent of the dashboard filters."
+    )
+
+    # Questions 1–6
+    st.subheader("Orders, revenue and delivery performance")
+
+    answers_1_6 = pd.DataFrame([
+        {
+            "Question": "Q1. Cleaned delivered orders",
+            "Answer": "316,981 orders"
+        },
+        {
+            "Question": "Q2. Highest net GMV city since launch",
+            "Answer": "Bengaluru — ₹3,21,23,771.74"
+        },
+        {
+            "Question": "Q3. Night order share since launch",
+            "Answer": "16.89%"
+        },
+        {
+            "Question": "Q4. AOV — Day vs Night",
+            "Answer": "Day ₹575.30 | Night ₹475.08"
+        },
+        {
+            "Question": "Q5. On-time delivery — Day vs Night",
+            "Answer": "Day 66.58% | Night 80.31%"
+        },
+        {
+            "Question": "Q6. Final contribution per order",
+            "Answer": "Day ₹94.88 | Night -₹25.62"
+        }
+    ])
+
+    st.dataframe(
+        answers_1_6,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # Questions 7–12
+    st.subheader("Profitability, customer behaviour and experiment")
+
+    answers_7_12 = pd.DataFrame([
+        {
+            "Question": "Q7. City with most negative night contribution/order",
+            "Answer": "Hyderabad — -₹56.49"
+        },
+        {
+            "Question": "Q8. Night repeat customer rate",
+            "Answer": "85.72%"
+        },
+        {
+            "Question": "Q9. Refund rate — Day vs Night",
+            "Answer": "Day 1.81% | Night 2.72%"
+        },
+        {
+            "Question": "Q10. Duplicate order rows removed",
+            "Answer": "3,702 rows"
+        },
+        {
+            "Question": "Q11. Raw UTC timestamp rows",
+            "Answer": "102,224 rows"
+        },
+        {
+            "Question": "Q12. Free-delivery experiment lift",
+            "Answer": "+14.85% night orders per assigned user"
+        }
+    ])
+
+    st.dataframe(
+        answers_7_12,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # Q2 full city ranking
+    st.subheader("Q2. Net GMV by city")
+
+    city_gmv_answers = pd.DataFrame([
+        {"City": "Bengaluru", "Net GMV (₹)": 32123771.74},
+        {"City": "Mumbai", "Net GMV (₹)": 29164027.49},
+        {"City": "Gurugram", "Net GMV (₹)": 17017372.66},
+        {"City": "Hyderabad", "Net GMV (₹)": 16815852.52}
+    ])
+
+    st.dataframe(
+        city_gmv_answers.style.format(
+            {"Net GMV (₹)": "₹{:,.2f}"}
+        ),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # Important financial interpretation
+    st.subheader("Overall business conclusion")
+
+    st.warning(
+        "Night operations generated ₹13,45,906.95 in variable contribution, "
+        "but incurred ₹20,97,600 in fixed night-store costs. "
+        "The resulting night contribution was -₹7,51,693.05, "
+        "or -₹25.62 per night order."
+    )
+
+    st.info(
+        "Free delivery increased night-order frequency by 14.85%, "
+        "but reduced adjusted contribution per assigned customer "
+        "by ₹12.73 compared with control."
+    )
 # -------------------- HOURLY DEMAND & CONTRIBUTION --------------------
 st.divider()
 st.header("1. When do orders arrive?")
