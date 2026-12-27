@@ -1,0 +1,13 @@
+Issue_or_stage,Before_rows_or_count,After_rows_or_count,Fix,Notes
+Raw order rows,340249,340249,No change,Starting raw file.
+Exact duplicate rows,1133,0,Removed exact duplicate rows before normalising fields.,Exact row duplicates.
+Repeated order-ID rows after exact dedupe,2569,0,Removed duplicate order IDs; checked zero conflicting transaction details in the supplied notebook.,One transaction per order_id.
+All duplicate rows removed,3702,0,"1,133 exact + 2,569 repeated order-ID rows.","Total 3,702 rows removed."
+UTC timestamps,102224,102224,Converted Z-suffixed timestamps from UTC to Asia/Kolkata.,Converted before extracting hour/night window.
+Naive timestamps,238025,238025,Localised naive app timestamps as Asia/Kolkata.,Assumption follows source-system split in supplied notebook.
+City aliases,13,4,"Trimmed whitespace, lowercased, mapped Bombay/Mumbai, BLR/Bangalore/Bengaluru, Gurgaon/Gurugram, Hyd/Hyderabad.",Four canonical cities.
+Test rows after dedupe,900,0,Excluded all test rows from delivered-order analysis.,900 unique test rows.
+Cancelled rows after dedupe,8691,0,Excluded non-delivered orders.,Not part of delivered-order denominator.
+Refund transactions,10005,10005,"Kept separately, stripped -R suffix, linked to original delivered order_id, and summed as negative GMV.","All 10,005 refund rows matched delivered orders."
+Negative GMV raw rows,10128,10005,"Treated negative GMV rows as refund transactions, not new orders.",Raw count includes duplicate rows.
+Delivered non-test orders,316981,316981,Kept status DELIVERED and is_test=False.,Final all-period analytical order base.

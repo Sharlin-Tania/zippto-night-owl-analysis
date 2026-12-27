@@ -1,0 +1,8 @@
+Metric,Free_delivery,Control,Inference
+Assigned users,21098.0,20902.0,Random assignment groups; no duplicate assignments in supplied notebook.
+Night orders per assigned user,0.74670584889563,0.6501291742416994,"Difference 0.0966; 95% CI [0.0670, 0.1262], p=1.66e-10"
+Night conversion,21.528106929566786,21.17500717634676,"Difference 0.353 pp; 95% CI [-0.431, 1.137] pp; p=0.377"
+Night AOV (order-level GMV),475.53594071346964,474.54272205460296,"Difference 0.99; 95% CI [-4.19, 6.18], p=0.707"
+Night variable contribution per assigned user,25.708060384870606,38.44217255764999,"Difference -12.73; 95% CI [-14.35, -11.12], p=7.31e-54"
+Pre-launch orders/user p-value,0.8256813902954211,,Balance check; non-significant difference.
+Pre-launch GMV/user p-value,0.5337231001392788,,Balance check; non-significant difference.

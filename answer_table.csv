@@ -1,0 +1,13 @@
+Question,Metric,Answer,Query_logic
+Q1,Cleaned delivered orders (all 16 weeks),"316,981","COUNT(*) after exact duplicate/order_id dedupe, test exclusion, status='DELIVERED'."
+Q2,Net GMV by city since launch (ranked),"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52",GROUP BY city; SUM(gmv + linked_refund_gmv); created_at >= 2026-09-28 IST; ORDER BY net_gmv DESC.
+Q3,Night order share since launch,16.89%,100 * SUM(time_period='Night') / COUNT(*) on cleaned delivered post-launch orders.
+Q4,AOV: Night vs Day,Night ₹475.08; Day ₹575.30,GROUP BY time_period; SUM(gmv)/COUNT(order_id). AOV uses original GMV as requested.
+Q5,On-time %: Night vs Day,Night 80.31%; Day 66.58%,100 * SUM(delivered_minutes <= promised_minutes) / COUNT(*) by time_period.
+Q6,Contribution margin per order: Night vs Day,Night ₹-25.62; Day ₹94.88,"Net revenue = 22%*(net_gmv-discount)+delivery_fee; less rider and ₹7 packaging. Night additionally less 16 stores × 57 nights × ₹2,300, divided by night orders."
+Q7,Most negative city night contribution/order,Hyderabad: ₹-56.49,"For each city: (night variable contribution - 4 night stores × 57 nights × ₹2,300)/night orders; sorted ascending."
+Q8,Night repeat rate,85.72%,100 * customers with >=2 night orders / customers with >=1 night order since launch.
+Q9,Refund rate: Night vs Day,Night 2.72%; Day 1.81%,"100 * ABS(SUM(linked refund_gmv))/SUM(original GMV), grouped by time_period."
+Q10,Duplicate order rows removed,"3,702 (1,133 exact + 2,569 repeated order IDs)",Count exact raw duplicates; then count remaining duplicate order_id rows; remove both sets.
+Q11,Raw UTC timestamp rows,"102,224",COUNT(*) where raw created_at string ends with 'Z'. Convert these from UTC to Asia/Kolkata before night/day classification.
+Q12,Night orders per assigned user and lift,Free 0.7467; Control 0.6501; Lift 14.85%,"For each assigned customer, count night orders since launch; average counts by experiment_group; lift=(free/control)-1."
