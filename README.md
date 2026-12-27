@@ -9,7 +9,7 @@
 - `post_launch_orders.csv.gz` — cleaned post-launch order-level data used by the dashboard.
 - `app.py` — Streamlit dashboard.
 - `requirements.txt` — dashboard dependencies.
-- `Untitled7_final.ipynb` — your notebook with a final validated-results cell appended.
+- `zippto_final.ipynb` — your notebook with a final validated-results cell appended.
 
 ## Run dashboard locally
 ```bash
